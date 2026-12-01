@@ -1,0 +1,111 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/noto-sans-bengali/400.css';
+@import '@fontsource/noto-sans-bengali/600.css';
+@import '@fontsource/noto-sans-bengali/700.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Inter Variable', 'Noto Sans Bengali', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+input,
+textarea,
+[contenteditable],
+.selectable {
+  user-select: text;
+}
+.tnum,
+.money {
+  font-variant-numeric: tabular-nums;
+}
+.money {
+  text-align: right;
+  white-space: nowrap;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drag {
+  -webkit-app-region: drag;
+}
+.nodrag {
+  -webkit-app-region: no-drag;
+}
+.fade-in {
+  animation: eosFade 160ms ease-out;
+}
+@keyframes eosFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(128, 128, 128, 0.08) 25%, rgba(128, 128, 128, 0.18) 37%, rgba(128, 128, 128, 0.08) 63%);
+  background-size: 400% 100%;
+  animation: eosShimmer 1.3s ease infinite;
+  border-radius: 4px;
+}
+@keyframes eosShimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, #0f6c6c);
+  outline-offset: 1px;
+}
+.eos-grid-row:hover {
+  background: var(--colorSubtleBackgroundHover);
+}
+.eos-grid-row.selected {
+  background: var(--colorBrandBackground2);
+}
+.eos-resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 5px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.eos-resizer:hover,
+.eos-resizer.active {
+  background: var(--colorBrandStroke1);
+}
+.lang-bn {
+  font-family: 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+}

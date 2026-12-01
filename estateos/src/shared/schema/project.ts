@@ -1,0 +1,215 @@
+import type { EntityDef } from './types'
+import { F, code, name, nameBn, notes, project, date, status, amount, voucherRef, payment, A, address } from './dsl'
+
+export const AREA_UNITS = ['katha', 'decimal', 'shatak', 'bigha', 'acre', 'sft', 'sqm', 'ojutangsho'] as const
+
+export const projectEntities: EntityDef[] = [
+  {
+    name: 'projects',
+    module: 'project',
+    label: ['Project', 'প্রকল্প'],
+    plural: ['Projects', 'প্রকল্পসমূহ'],
+    titleField: 'name',
+    series: 'projects',
+    icon: 'BuildingMultiple',
+    searchFields: ['code', 'name', 'address'],
+    sections: [
+      { id: 'main', label: ['Project', 'প্রকল্প'] },
+      { id: 'site', label: ['Site & size', 'সাইট ও আকার'] },
+      { id: 'plan', label: ['Schedule & budget', 'সময়সূচি ও বাজেট'] }
+    ],
+    fields: [
+      code({ section: 'main' }),
+      name({ section: 'main' }),
+      { ...nameBn(), section: 'main' },
+      F.enum('type', ['residential', 'commercial', 'mixed_use', 'land_project'], 'Type', 'ধরন', { list: true, default: 'residential', section: 'main' }),
+      status(['planning', 'approval', 'under_construction', 'completed', 'handed_over', 'on_hold'], 'planning', { section: 'main' }),
+      F.ref('manager_id', 'employees', 'Project manager', 'প্রকল্প ব্যবস্থাপক', { section: 'main' }),
+      address('address', 'Location / address', 'অবস্থান / ঠিকানা'),
+      F.text('district', 'District', 'জেলা', { section: 'site', list: true }),
+      F.text('upazila', 'Upazila / Thana', 'উপজেলা / থানা', { section: 'site' }),
+      F.num('land_area_katha', 'Land area (katha)', 'জমির পরিমাণ (কাঠা)', { section: 'site' }),
+      F.int('total_floors', 'Floors (above ground)', 'তলা সংখ্যা', { section: 'site', list: true }),
+      F.int('basements', 'Basements', 'বেসমেন্ট', { section: 'site' }),
+      F.num('far', 'FAR', 'এফএআর', { section: 'site' }),
+      F.num('total_saleable_sft', 'Total saleable area (sft)', 'মোট বিক্রয়যোগ্য এরিয়া (বর্গফুট)', { section: 'site' }),
+      F.date('start_date', 'Construction start', 'নির্মাণ শুরু', { section: 'plan' }),
+      F.date('launch_date', 'Sales launch', 'বিক্রয় শুরু', { section: 'plan' }),
+      F.date('handover_date', 'Planned handover', 'হস্তান্তরের পরিকল্পিত তারিখ', { section: 'plan', list: true }),
+      F.money('budget', 'Construction budget', 'নির্মাণ বাজেট', { section: 'plan', sensitive: true, list: true }),
+      F.money('sales_target', 'Sales target', 'বিক্রয় লক্ষ্য', { section: 'plan' }),
+      F.pct('progress_pct', 'Overall progress %', 'সার্বিক অগ্রগতি %', { readonly: true, list: true, section: 'plan' }),
+      F.ref('cost_center_id', 'cost_centers', 'Cost centre', 'কস্ট সেন্টার', { readonly: true, section: 'plan' }),
+      F.image('image', 'Cover image', 'কভার ছবি'),
+      F.long('description', 'Description', 'বিবরণ')
+    ],
+    prints: [{ id: 'project_summary', label: ['Project summary', 'প্রকল্প সারাংশ'] }]
+  },
+  {
+    name: 'buildings',
+    module: 'project',
+    label: ['Building / block', 'ভবন / ব্লক'],
+    plural: ['Buildings & blocks', 'ভবন ও ব্লক'],
+    titleField: 'name',
+    icon: 'Building',
+    fields: [
+      project({ required: true }),
+      name(),
+      code(),
+      F.int('floors', 'Floors', 'তলা', { required: true, list: true, default: 10 }),
+      F.int('basements', 'Basements', 'বেসমেন্ট', { default: 0 }),
+      F.int('units_per_floor', 'Units per floor', 'প্রতি তলায় ইউনিট', { list: true, default: 4 }),
+      F.int('ground_floor', 'First residential floor', 'প্রথম আবাসিক তলা', { default: 1, help: ['Floors below are parking/commercial.', 'এর নিচের তলা পার্কিং/বাণিজ্যিক।'] }),
+      status(['planning', 'under_construction', 'completed'], 'planning'),
+      notes()
+    ]
+  },
+  {
+    name: 'project_phases',
+    module: 'project',
+    label: ['Phase', 'ফেজ'],
+    plural: ['Project phases', 'প্রকল্পের ফেজ'],
+    titleField: 'name',
+    icon: 'Flow',
+    navHidden: true,
+    fields: [
+      project({ required: true }),
+      name(),
+      F.date('start_date', 'Start', 'শুরু', { list: true }),
+      F.date('end_date', 'End', 'শেষ', { list: true }),
+      F.money('budget', 'Budget', 'বাজেট', { list: true, sensitive: true }),
+      status(['planned', 'active', 'completed'], 'planned'),
+      notes()
+    ]
+  },
+  {
+    name: 'land_parcels',
+    module: 'land',
+    label: ['Land parcel', 'জমির দাগ'],
+    plural: ['Land parcels', 'জমি / দাগ'],
+    titleField: 'dag_no',
+    icon: 'Map',
+    searchFields: ['mouza', 'dag_no', 'khatian_no'],
+    fields: [
+      project(),
+      F.text('mouza', 'Mouza', 'মৌজা', { required: true, list: true }),
+      F.text('jl_no', 'JL no.', 'জেএল নং'),
+      F.text('district', 'District', 'জেলা', { list: true }),
+      F.text('upazila', 'Upazila / Thana', 'উপজেলা / থানা'),
+      F.text('dag_no', 'Dag no. (RS/BS/City)', 'দাগ নং', { required: true, list: true }),
+      F.text('cs_dag', 'CS dag', 'সিএস দাগ'),
+      F.text('sa_dag', 'SA dag', 'এসএ দাগ'),
+      F.text('khatian_no', 'Khatian no.', 'খতিয়ান নং', { list: true }),
+      F.num('area_value', 'Area', 'পরিমাণ', { required: true, list: true }),
+      F.enum('area_unit', AREA_UNITS, 'Area unit', 'একক', { required: true, default: 'katha', list: true }),
+      F.num('area_sft', 'Area (sft)', 'পরিমাণ (বর্গফুট)', { readonly: true, list: true }),
+      F.enum('land_type', ['residential', 'commercial', 'agricultural', 'mixed', 'other'], 'Land type', 'জমির ধরন', { default: 'residential' }),
+      F.text('deed_no', 'Deed no.', 'দলিল নং'),
+      F.date('deed_date', 'Deed date', 'দলিলের তারিখ'),
+      F.text('mutation_no', 'Mutation (namjari) no.', 'নামজারি নং'),
+      F.date('khajna_paid_until', 'Land tax paid until', 'খাজনা পরিশোধ পর্যন্ত'),
+      status(['under_review', 'acquired', 'disputed', 'released'], 'under_review'),
+      notes()
+    ]
+  },
+  {
+    name: 'landowners',
+    module: 'land',
+    label: ['Landowner', 'জমির মালিক'],
+    plural: ['Landowners', 'জমির মালিক'],
+    titleField: 'name',
+    series: 'landowners',
+    icon: 'PersonStar',
+    searchFields: ['code', 'name', 'mobile', 'nid'],
+    fields: [
+      code(),
+      name(),
+      nameBn(),
+      F.text('father_name', "Father's / husband's name", 'পিতা / স্বামীর নাম'),
+      F.nid('nid', 'NID', 'জাতীয় পরিচয়পত্র', { list: true }),
+      F.phone('mobile', 'Mobile', 'মোবাইল', { list: true }),
+      F.email('email', 'Email', 'ইমেইল'),
+      F.text('tin', 'TIN', 'টিআইএন'),
+      address(),
+      F.text('bank_account', 'Bank account', 'ব্যাংক হিসাব', { span: 2 }),
+      notes()
+    ]
+  },
+  {
+    name: 'landowner_agreements',
+    module: 'land',
+    label: ['Landowner agreement', 'জমির মালিক চুক্তি'],
+    plural: ['Landowner agreements', 'জমির মালিক চুক্তি'],
+    titleField: 'code',
+    series: 'landowner_agreements',
+    icon: 'Handshake',
+    fields: [
+      code(),
+      project({ required: true }),
+      F.ref('landowner_id', 'landowners', 'Landowner', 'জমির মালিক', { required: true, list: true }),
+      F.date('agreement_date', 'Agreement date', 'চুক্তির তারিখ', { required: true, list: true }),
+      F.num('land_area_katha', 'Land area (katha)', 'জমি (কাঠা)', { list: true }),
+      F.pct('developer_share_pct', 'Developer share %', 'ডেভেলপারের অংশ %', { required: true, default: 60, list: true }),
+      F.pct('landowner_share_pct', 'Landowner share %', 'জমির মালিকের অংশ %', { readonly: true, list: true }),
+      F.int('flats_count', 'Landowner flats', 'মালিকের ফ্ল্যাট সংখ্যা', { list: true }),
+      F.num('landowner_sft', 'Landowner area (sft)', 'মালিকের এরিয়া (বর্গফুট)'),
+      F.money('cash_amount', 'Cash share', 'নগদ অংশ'),
+      F.money('signing_money', 'Signing money', 'সাইনিং মানি', { list: true }),
+      F.money('security_deposit', 'Security deposit (refundable)', 'জামানত (ফেরতযোগ্য)'),
+      F.money('monthly_rent', 'Monthly rent during construction', 'নির্মাণকালীন মাসিক ভাড়া'),
+      F.int('handover_months', 'Handover within (months)', 'হস্তান্তর (মাস)'),
+      F.money('paid_total', 'Paid to date', 'এ পর্যন্ত পরিশোধিত', { readonly: true, list: true }),
+      status(['draft', 'signed', 'active', 'completed', 'terminated'], 'draft'),
+      F.long('terms', 'Key terms', 'মূল শর্তাবলি')
+    ],
+    prints: [{ id: 'landowner_statement', label: ['Landowner statement', 'জমির মালিকের স্টেটমেন্ট'] }]
+  },
+  {
+    name: 'landowner_payments',
+    module: 'land',
+    label: ['Landowner payment', 'জমির মালিক পেমেন্ট'],
+    plural: ['Landowner payments', 'জমির মালিক পেমেন্ট'],
+    titleField: 'code',
+    series: 'landowner_payments',
+    icon: 'Payment',
+    statusField: 'status',
+    lockedStatuses: ['posted', 'cancelled'],
+    amountField: 'amount',
+    fields: [
+      code(),
+      date(),
+      F.ref('agreement_id', 'landowner_agreements', 'Agreement', 'চুক্তি', { required: true, list: true }),
+      F.ref('landowner_id', 'landowners', 'Landowner', 'জমির মালিক', { readonly: true, list: true }),
+      F.enum('kind', ['signing_money', 'security_deposit', 'rent', 'cash_share', 'adjustment', 'other'], 'Payment type', 'পেমেন্টের ধরন', { required: true, list: true, default: 'signing_money' }),
+      amount(),
+      ...payment(),
+      status(['draft', 'posted', 'cancelled'], 'draft'),
+      voucherRef(),
+      notes()
+    ],
+    actions: [A.post(['draft']), A.reverse()],
+    prints: [{ id: 'payment_voucher', label: ['Payment voucher', 'পেমেন্ট ভাউচার'] }]
+  },
+  {
+    name: 'permits',
+    module: 'project',
+    label: ['Permit / approval', 'অনুমোদন / পারমিট'],
+    plural: ['Approvals tracker', 'অনুমোদন ট্র্যাকার'],
+    titleField: 'permit_type',
+    icon: 'Certificate',
+    defaultSort: { field: 'expiry_date', dir: 'asc' },
+    fields: [
+      project({ required: true }),
+      F.enum('authority', ['rajuk', 'cda', 'kda', 'rda', 'city_corporation', 'pourashava', 'fire_service', 'doe', 'wasa', 'desco_dpdc', 'titas', 'caab', 'other'], 'Authority', 'কর্তৃপক্ষ', { required: true, list: true }),
+      F.text('permit_type', 'Permit / approval', 'অনুমোদনের ধরন', { required: true, list: true, span: 2 }),
+      F.text('ref_no', 'Reference no.', 'রেফারেন্স নং', { list: true }),
+      F.date('application_date', 'Applied on', 'আবেদনের তারিখ'),
+      F.date('approval_date', 'Approved on', 'অনুমোদনের তারিখ', { list: true }),
+      F.date('expiry_date', 'Expires on', 'মেয়াদ শেষ', { list: true }),
+      F.money('fee', 'Fees paid', 'ফি', { list: true }),
+      status(['not_started', 'applied', 'in_review', 'approved', 'rejected', 'expired'], 'not_started'),
+      F.long('checklist_text', 'Document checklist (one per line, prefix [x] when done)', 'ডকুমেন্ট চেকলিস্ট'),
+      notes()
+    ]
+  }
+]
