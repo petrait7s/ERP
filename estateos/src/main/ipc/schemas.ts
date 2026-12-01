@@ -128,4 +128,4 @@ export const SCHEMAS: Record<ApiMethod, z.ZodTypeAny> = {
 }
 
 /** Methods callable without a signed-in session. */
-export const PUBLIC_METHODS = new Set<ApiMethod>(['app.info', 'app.diagnostics', 'app.openLogs', 'app.geo', 'app.relaunch', 'setup.status', 'setup.run', 'auth.login', 'auth.me', 'auth.logout', 'auth.unlock', 'license.status', 'license.activate', 'db.status', 'db.getConfig', 'db.test'])
+export const PUBLIC_METHODS = new Set<ApiMethod>(['app.info', 'app.diagnostics', 'app.openLogs', 'app.geo', 'app.relaunch', 'setup.status', 'setup.run', 'auth.login', 'auth.me', 'auth.logout', 'auth.unlock', 'auth.activity', 'license.status', 'license.activate', 'db.status', 'db.getConfig', 'db.test'])

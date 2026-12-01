@@ -170,7 +170,10 @@ h('auth.setPin', async (p) => {
   return true
 })
 h('auth.unlock', async (p) => unlock(p))
-h('auth.activity', async () => ({ locked: !!getSession()?.locked }))
+h('auth.activity', async () => {
+  if (getSession() && !getSession()!.locked) touch()
+  return { locked: !!getSession()?.locked }
+})
 h('auth.lock', async () => {
   lockSession()
   return true

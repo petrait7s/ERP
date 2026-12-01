@@ -14,6 +14,7 @@ import { setupUpdater } from './core/updater'
 import { db } from './db/manager'
 
 app.setName(APP_CONFIG.name)
+if (process.env.EOS_USER_DATA) app.setPath('userData', process.env.EOS_USER_DATA)
 if (process.platform === 'win32') app.setAppUserModelId('com.estateos.app')
 
 let mainWindow: BrowserWindow | null = null

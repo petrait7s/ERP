@@ -67,6 +67,11 @@ export function fromDbRow(e: EntityDef, r: Row): Row {
 }
 
 export function stripSensitive(ctx: Ctx, e: EntityDef, r: Row): Row {
+  if (e.name === 'users') {
+    r = { ...r }
+    delete r.password_hash
+    delete r.pin_hash
+  }
   if (canSeeSensitive(ctx)) return r
   const out = { ...r }
   for (const f of e.fields) if (f.sensitive) delete out[f.name]

@@ -8,6 +8,7 @@ import { buildTheme, densityVars } from '../lib/theme'
 import { api, onAuthError, onEvent } from '../lib/api'
 import { ToastProvider } from '../lib/toast'
 import { ErrorBoundary } from '../components/ErrorBoundary'
+import { ConfirmProvider } from '../components/ui'
 import { Setup } from './Setup'
 import { Login } from './Login'
 import { LockScreen } from './LockScreen'
@@ -49,7 +50,8 @@ export function App() {
           setSession(me)
           setPhase('app')
         } else setPhase('login')
-      } catch {
+      } catch (e) {
+        console.error('boot failed', e)
         setPhase('login')
       }
     })()
@@ -57,6 +59,7 @@ export function App() {
 
   useEffect(() => {
     const off1 = onAuthError((e) => {
+      console.warn('auth error', e.message)
       if (/locked/i.test(e.message)) setLocked(true)
       else {
         setSession(null)
@@ -85,6 +88,7 @@ export function App() {
     <FluentProvider theme={fluentTheme} style={{ height: '100%', background: fluentTheme.colorNeutralBackground2, ...densityVars(density) }} className={lang === 'bn' ? 'lang-bn' : ''}>
       <QueryClientProvider client={queryClient}>
         <ToastProvider>
+          <ConfirmProvider>
           <ErrorBoundary>
             {phase === 'boot' && (
               <div style={{ height: '100%', display: 'grid', placeItems: 'center' }}>
@@ -126,6 +130,7 @@ export function App() {
             )}
             {locked && phase === 'app' && <LockScreen onUnlocked={() => setLocked(false)} onSignOut={() => { setLocked(false); setSession(null); setPhase('login') }} />}
           </ErrorBoundary>
+          </ConfirmProvider>
         </ToastProvider>
       </QueryClientProvider>
     </FluentProvider>

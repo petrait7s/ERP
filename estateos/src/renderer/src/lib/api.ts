@@ -22,7 +22,7 @@ export async function api<M extends ApiMethod>(method: M, ...args: ApiParams<M> 
   const res = await window.api.call(method, args[0])
   if (res.ok) return res.data as ApiResult<M>
   const err = new ApiError(res.error.code, res.error.message, res.error.details)
-  if (err.code === 'AUTH' && method !== 'auth.login' && method !== 'auth.unlock') authListeners.forEach((l) => l(err))
+  if (err.code === 'AUTH' && method !== 'auth.login' && method !== 'auth.unlock' && method !== 'auth.activity') authListeners.forEach((l) => l(err))
   throw err
 }
 
