@@ -1,0 +1,17 @@
+EstateOS — End User License Agreement
+
+1. Grant. The licensor grants you a non-exclusive, non-transferable license to install and use EstateOS on the number of computers covered by your license key, solely for your internal business operations.
+
+2. Trial. Without a license key the software operates in trial mode for 30 days. After expiry, data remains viewable, printable and exportable, but new entries are disabled until a valid key is entered.
+
+3. Your data. All business data you enter belongs to you. By default it is stored on your computer. You are responsible for taking and safely keeping backups (the software provides automatic and manual backups).
+
+4. Restrictions. You may not resell, sublicense, reverse engineer, or remove proprietary notices from the software, except where such restriction is prohibited by applicable law.
+
+5. No warranty. The software is provided "as is". Verify financial, tax (VAT, AIT, TDS) and legal outputs with your accountant before filing or relying on them.
+
+6. Limitation of liability. The licensor is not liable for indirect, incidental or consequential damages, including loss of data or profits, arising from the use of the software.
+
+7. Governing law. This agreement is governed by the laws of the People's Republic of Bangladesh.
+
+By clicking "I Agree" you accept these terms.

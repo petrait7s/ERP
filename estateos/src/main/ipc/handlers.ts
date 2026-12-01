@@ -81,7 +81,10 @@ export function registerIpc(win: BrowserWindow): void {
   ipcMain.removeAllListeners('window')
   ipcMain.on('window', (_e, action: string) => {
     if (action === 'minimize') win.minimize()
-    else if (action === 'maximize') (win.isMaximized() ? win.unmaximize() : win.maximize())
+    else if (action === 'maximize') {
+      if (win.isMaximized()) win.unmaximize()
+      else win.maximize()
+    }
     else if (action === 'close') win.close()
     else if (action === 'devtools' && !app.isPackaged) win.webContents.toggleDevTools()
   })

@@ -92,9 +92,13 @@ export function CommandPalette() {
             onChange={(_, d) => setQ(d.value)}
             style={{ width: '100%' }}
             onKeyDown={(e) => {
-              if (e.key === 'ArrowDown') (e.preventDefault(), setIdx(Math.min(all.length - 1, idx + 1)))
-              else if (e.key === 'ArrowUp') (e.preventDefault(), setIdx(Math.max(0, idx - 1)))
-              else if (e.key === 'Enter' && all[idx]) run(all[idx])
+              if (e.key === 'ArrowDown') {
+                e.preventDefault()
+                setIdx(Math.min(all.length - 1, idx + 1))
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault()
+                setIdx(Math.max(0, idx - 1))
+              } else if (e.key === 'Enter' && all[idx]) run(all[idx])
             }}
           />
         </div>

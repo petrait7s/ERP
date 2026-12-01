@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14857f"/><stop offset="1" stop-color="#0a4d4d"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff3f1"/></linearGradient>
+  </defs>
+  <rect x="40" y="40" width="944" height="944" rx="210" fill="url(#bg)"/>
+  <rect x="250" y="330" width="170" height="460" rx="18" fill="url(#b)" opacity="0.92"/>
+  <rect x="440" y="210" width="190" height="580" rx="18" fill="url(#b)"/>
+  <rect x="650" y="420" width="130" height="370" rx="18" fill="url(#b)" opacity="0.85"/>
+  <g fill="#0f6c6c" opacity="0.55">
+    <rect x="480" y="260" width="40" height="40" rx="6"/><rect x="550" y="260" width="40" height="40" rx="6"/>
+    <rect x="480" y="340" width="40" height="40" rx="6"/><rect x="550" y="340" width="40" height="40" rx="6"/>
+    <rect x="480" y="420" width="40" height="40" rx="6"/><rect x="550" y="420" width="40" height="40" rx="6"/>
+    <rect x="480" y="500" width="40" height="40" rx="6"/><rect x="550" y="500" width="40" height="40" rx="6"/>
+    <rect x="290" y="380" width="36" height="36" rx="6"/><rect x="345" y="380" width="36" height="36" rx="6"/>
+    <rect x="290" y="450" width="36" height="36" rx="6"/><rect x="345" y="450" width="36" height="36" rx="6"/>
+    <rect x="685" y="470" width="30" height="30" rx="6"/><rect x="725" y="470" width="30" height="30" rx="6"/>
+  </g>
+  <rect x="210" y="790" width="604" height="26" rx="13" fill="#ffffff" opacity="0.9"/>
+</svg>

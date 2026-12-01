@@ -1,0 +1,49 @@
+name: EstateOS installers (from estateos/ folder)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/wonderful-wright-fw3ulp]
+    paths: ['estateos/**', '.github/workflows/estateos-build.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+          - os: ubuntu-22.04
+            target: linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: estateos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: estateos/package-lock.json
+      - run: npm ci
+        env:
+          HUSKY: '0'
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:${{ matrix.target }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EstateOS-${{ matrix.target }}
+          path: |
+            estateos/dist/*.exe
+            estateos/dist/*.AppImage
+            estateos/dist/*.deb
+          if-no-files-found: error

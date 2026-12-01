@@ -11,6 +11,7 @@ import { renderPrint, TEMPLATE_KEYS } from '../../src/main/print/templates'
 import { saveEntity, runAction, listEntity, getEntityRecord } from '../../src/main/core/entity-service'
 import { verifyChain } from '../../src/main/core/audit'
 import { createBackup, verifyBackup } from '../../src/main/core/backup'
+import { migrateTo } from '../../src/main/db/migrate-data'
 import { ENTITIES } from '../../src/shared/schema'
 import { todayISO } from '../../src/shared/bd'
 
@@ -126,6 +127,13 @@ describe('end-to-end business flow (SQLite)', () => {
     const b = await createBackup({ kind: 'manual', password: 'secret123' })
     const ok = await verifyBackup(b.file, 'secret123')
     expect(ok.ok).toBe(true)
+  })
+
+  it('migrates all data to another database with verification', async () => {
+    const r = await migrateTo({ engine: 'sqlite', file: `${process.env.EOS_TEST_DIR ?? '/tmp'}/migrated-${Date.now()}.db` })
+    expect(r.error).toBeUndefined()
+    expect(r.ok).toBe(true)
+    expect(r.tables.every((t) => t.checksumOk && t.source === t.target)).toBe(true)
   })
 
   it('removes demo data', async () => {

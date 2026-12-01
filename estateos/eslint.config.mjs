@@ -8,6 +8,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     plugins: { 'react-hooks': hooks },
+    linterOptions: { reportUnusedDisableDirectives: 'off' },
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       '@typescript-eslint/no-explicit-any': 'off',

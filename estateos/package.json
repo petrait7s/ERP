@@ -8,6 +8,7 @@
   "license": "UNLICENSED",
   "private": true,
   "homepage": "https://example.com",
+  "desktopName": "estateos.desktop",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
@@ -22,7 +23,10 @@
     "db:migrate": "electron-vite build && electron . --migrate-only",
     "seed:demo": "electron-vite build && electron . --seed-demo",
     "postinstall": "electron-builder install-app-deps",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "test:integration": "node scripts/run-integration.mjs",
+    "license:init": "node scripts/license-tool.mjs init",
+    "license:issue": "node scripts/license-tool.mjs issue"
   },
   "dependencies": {
     "better-sqlite3": "12.11.1",

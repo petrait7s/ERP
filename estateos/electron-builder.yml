@@ -1,0 +1,64 @@
+# Packaging. Rebranding: change productName/appId/executableName here, APP_CONFIG in src/shared/app-config.ts,
+# and replace build/icon.png + build/icon.ico (see README → Rebranding).
+appId: com.estateos.app
+productName: EstateOS
+executableName: EstateOS
+copyright: Copyright © 2026 EstateOS
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - '!**/node_modules/*/{CHANGELOG.md,README.md,readme.md,test,__tests__,tests,example,examples}'
+  - '!**/*.{map,ts,tsx}'
+asarUnpack:
+  - node_modules/better-sqlite3/**
+extraResources:
+  - from: resources
+    to: resources
+    filter: ['**/*']
+  - from: build/icon.png
+    to: icon.png
+npmRebuild: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: ${productName}-${version}-${arch}-${os}.${ext}
+  # Code signing (optional): set CSC_LINK (path/base64 of .pfx) and CSC_KEY_PASSWORD as environment variables / CI secrets.
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: EstateOS
+  deleteAppDataOnUninstall: false
+  license: build/license.txt
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+portable:
+  artifactName: ${productName}-Portable-${version}.${ext}
+linux:
+  icon: build/icon.png
+  category: Office
+  maintainer: EstateOS <support@example.com>
+  synopsis: Real estate ERP for Bangladesh
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  artifactName: ${productName}-${version}-${arch}.${ext}
+deb:
+  depends: [libnss3, libgtk-3-0, libxss1, libasound2]
+publish:
+  provider: generic
+  url: https://example.com/updates/estateos

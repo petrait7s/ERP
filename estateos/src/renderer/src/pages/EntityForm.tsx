@@ -412,7 +412,7 @@ function SchedulePreview({ data, canEdit, onApply }: { data: Row; canEdit: boole
 }
 
 /** Editable line items (PO lines, voucher entries, BOQ items in work orders, schedule…). */
-export function LinesEditor({ parent, field, rows, labels, record, disabled, onChange }: { parent: EntityDef; field: FieldDef; rows: Row[]; labels: Record<string, Record<string, string>>; record: Row; disabled?: boolean; onChange: (rows: Row[]) => void }) {
+export function LinesEditor({ parent: _parent, field, rows, labels, record, disabled, onChange }: { parent: EntityDef; field: FieldDef; rows: Row[]; labels: Record<string, Record<string, string>>; record: Row; disabled?: boolean; onChange: (rows: Row[]) => void }) {
   const ui = useUi()
   const fmt = useFmt()
   const ce = getEntity(field.lines!)

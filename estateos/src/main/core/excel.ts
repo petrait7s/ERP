@@ -217,7 +217,7 @@ function toText(v: unknown): string {
 
 async function readSheet(file: string): Promise<{ headers: string[]; rows: Row[] }> {
   if (file.toLowerCase().endsWith('.csv')) {
-    const txt = readFileSync(file, 'utf8').replace(/^﻿/, '')
+    const txt = readFileSync(file, 'utf8').replace(/^\uFEFF/, '')
     const lines = txt.split(/\r?\n/).filter((l) => l.trim())
     const split = (l: string) => {
       const out: string[] = []
